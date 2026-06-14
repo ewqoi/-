@@ -5,18 +5,9 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 
-const isVercel = process.env.VERCEL === '1';
-const baseDir = isVercel ? '/tmp' : path.join(__dirname, '..');
 
-const uploadsDir = path.join(baseDir, 'uploads');
-const resumeDir = path.join(baseDir, 'resume-uploads');
-const filesInfoDir = path.join(baseDir, 'files-info');
 
-[uploadsDir, resumeDir, filesInfoDir].forEach(dir => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-});
+ensureStorageDirs();
 
 router.get('/status/:fileId', (req, res) => {
   const { fileId } = req.params;

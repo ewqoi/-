@@ -23,20 +23,7 @@ const app = express();
 const server = http.createServer(app);
 const PORT = process.env.PORT || 3000;
 
-const isVercel = process.env.VERCEL === '1';
-const baseDir = isVercel ? '/tmp' : __dirname;
 
-const uploadsDir = path.join(baseDir, 'uploads');
-const chunksDir = path.join(baseDir, 'chunks');
-const filesInfoDir = path.join(baseDir, 'files-info');
-const resumeDir = path.join(baseDir, 'resume-uploads');
-const logsDir = path.join(baseDir, 'logs');
-
-[uploadsDir, chunksDir, filesInfoDir, resumeDir, logsDir].forEach(dir => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-});
 
 app.use(requestId);
 app.use(securityHeaders);
@@ -256,6 +243,9 @@ async function startServer() {
   }
 }
 
-startServer();
-
-module.exports = { app, server, wss, broadcastToAll };
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  startServer();
+  module.exports = { app, server, wss, broadcastToAll };
+}
