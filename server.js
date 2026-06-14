@@ -23,15 +23,7 @@ const app = express();
 const server = http.createServer(app);
 const PORT = process.env.PORT || 3000;
 
-const {
-  uploadsDir,
-  chunksDir,
-  filesInfoDir,
-  resumeDir,
-  ensureStorageDirs,
-} = require('./utils/storagePaths');
 
-ensureStorageDirs();
 
 app.use(requestId);
 app.use(securityHeaders);

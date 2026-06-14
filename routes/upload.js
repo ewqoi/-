@@ -6,7 +6,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 
-const { uploadsDir, filesInfoDir, ensureDir } = require('../utils/storagePaths');
+
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {

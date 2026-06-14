@@ -6,7 +6,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 
-const { chunksDir, uploadsDir, filesInfoDir, ensureDir, ensureStorageDirs } = require('../utils/storagePaths');
+
 
 ensureStorageDirs();
 
