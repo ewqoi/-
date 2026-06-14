@@ -1,3 +1,4 @@
+require('dotenv').config();
 const prisma = require('../lib/prisma');
 const { logger } = require('../utils/logger');
 

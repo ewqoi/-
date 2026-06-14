@@ -6,8 +6,11 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 
-const uploadsDir = path.join(__dirname, '../uploads');
-const filesInfoDir = path.join(__dirname, '../files-info');
+const isVercel = process.env.VERCEL === '1';
+const baseDir = isVercel ? '/tmp' : path.join(__dirname, '..');
+
+const uploadsDir = path.join(baseDir, 'uploads');
+const filesInfoDir = path.join(baseDir, 'files-info');
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
